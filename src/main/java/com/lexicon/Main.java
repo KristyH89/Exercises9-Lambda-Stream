@@ -2,9 +2,11 @@ package com.lexicon;
 
 import java.util.List;
 import java.util.Optional;
+import java.util.function.Predicate;
+import java.util.function.Consumer;
 
 public class Main {
-    static void main() {
+     static void main() {
 
         List<Person> people = List.of(
                 new Person("Amina", 22, "Stockholm", true),
@@ -28,7 +30,7 @@ public class Main {
          */
 
         // Active persons filter
-        PersonRule isActive = p -> p.isActive();
+        Predicate<Person> isActive = p -> p.isActive();
                 System.out.println("\n--- Active persons ---");
                 for (Person p : people) {
                     if (isActive.test(p)) {
@@ -37,7 +39,7 @@ public class Main {
                 }
 
         // Adult filter
-        PersonRule isAdult = p -> p.getAge() >= 18;
+        Predicate<Person> isAdult = p -> p.getAge() >= 18;
         System.out.println("\n--- Adults ---");
         for (Person p : people) {
             if (isAdult.test(p)) {
@@ -47,7 +49,7 @@ public class Main {
 
 
         // Lives in Stockholm filter
-        PersonRule livesInStockholm = p -> p.getCity().equals("Stockholm");
+        Predicate<Person> livesInStockholm = p -> p.getCity().equals("Stockholm");
         System.out.println("\n--- Lives in Stockholm ---");
         for (Person p : people) {
             if (livesInStockholm.test(p)) {
@@ -56,7 +58,7 @@ public class Main {
         }
 
         // Lives in Winterfell filter
-        PersonRule livesInWinterfell = person -> person.getCity().equals("Winterfell");
+        Predicate<Person> livesInWinterfell = person -> person.getCity().equals("Winterfell");
         System.out.println("\n--- Lives in Winterfell ---");
         for (Person p : people) {
             if (livesInWinterfell.test(p)) {
@@ -76,15 +78,15 @@ public class Main {
 
 
        System.out.println("\n--- Send email to ---");
-       PersonAction printName = p -> System.out.println(p.getName());
-       PersonAction sendEmail = p-> System.out.println("Send email to " + p.getName());
+        Consumer<Person> printName = p -> System.out.println(p.getName());
+        Consumer<Person> sendEmail = p-> System.out.println("Send email to " + p.getName());
        for (Person p : people) {
-            printName.execute(p);
-            sendEmail.execute(p);
+            printName.accept(p);
+            sendEmail.accept(p);
        };
 
         System.out.println("\n--- Active and Adult ---");
-       PersonRule activeAndAdult = p -> isActive.test(p) && isAdult.test(p);
+        Predicate<Person> activeAndAdult = p -> isActive.test(p) && isAdult.test(p);
     for (Person p : people) {
     if (activeAndAdult.test(p)) {
         System.out.println(p.getName());
@@ -92,7 +94,7 @@ public class Main {
     }
 
         System.out.println("\n--- Adult or Stockholm ---");
-       PersonRule adultOrStockholm = p -> isAdult.test(p) || livesInStockholm.test(p);
+        Predicate<Person> adultOrStockholm = p -> isAdult.test(p) || livesInStockholm.test(p);
        for (Person p : people) {
            if (adultOrStockholm.test(p)) {
                System.out.println(p.getName());
@@ -100,7 +102,7 @@ public class Main {
        }
 
         System.out.println("\n--- Not active ---");
-       PersonRule notActive = p -> !isActive.test(p);
+        Predicate<Person> notActive = p -> !isActive.test(p);
        for (Person p : people) {
            if (notActive.test(p)) {
                System.out.println(p.getName());
@@ -108,7 +110,7 @@ public class Main {
        }
 
         System.out.println("\n--- Example: find people (minors) ---");
-        PersonRule isMinor = p -> p.getAge() < 18;
+        Predicate<Person> isMinor = p -> p.getAge() < 18;
         List<Person> minors = PersonProcessor.filterPeople(people, isMinor);
         for (Person p : people) {
             if (isMinor.test(p))
