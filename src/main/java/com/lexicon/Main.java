@@ -162,7 +162,70 @@ public class Main {
             System.out.println("No active person found in Stockholm");
         }
 
+        // Active adults
+         System.out.println("\n--- Active adults ---");
+         people.stream()
+                 .filter(p -> p.isActive() && p.getAge() >= 18)
+                 .toList()
+                 .forEach(p -> System.out.println(p.getName()));
+
+        // Active people in Stockholm
+         System.out.println("\n--- Active people in Stockholm ---");
+         people.stream()
+                 .filter(p -> p.isActive())
+                 .filter(p -> p.getCity().equals("Stockholm"))
+                 .forEach(p -> System.out.println(p.getName()));
+
+        // Inactive older than 30
+         System.out.println("\n--- Inactive older than 30 ---");
+         people.stream()
+                 .filter(p -> !p.isActive() && p.getAge() > 30)
+                 .toList()
+                 .forEach(p -> System.out.println(p.getName()));
+
+         // Unique cities
+         System.out.println("\n--- Unique cities ---");
+
+         List<String> cities = people.stream()
+                 .map(Person::getCity)
+                 .distinct()
+                 .sorted()
+                 .toList();
+         for (String city : cities) {
+             System.out.println(city);
+         }
 
 
-    }
+// First letters
+         System.out.println("\n--- First letters ---");
+         List<String> letters = people.stream()
+                 .map(p -> p.getName().substring(0, 1))
+                 .distinct()
+                 .sorted()
+                 .toList();
+         for (String letter : letters) {
+             System.out.println(letter);
+         }
+
+         // Name (age) - city
+         System.out.println("\n--- Name (age) - city ---");
+         List<String> formatted = people.stream()
+                 .map(p -> p.getName() + " (" + p.getAge() + ") - " + p.getCity())
+                 .toList();
+         for (String f : formatted) {
+             System.out.println(f);
+         }
+
+
+         // Emails
+         System.out.println("\n--- Emails ---");
+         List<String> emails = people.stream()
+                 .map(p -> p.getName().toLowerCase().replace(" ", ".") + "@example.com")
+                 .toList();
+         emails.forEach(e -> System.out.println(e));
+
+         System.out.println("\n Thanks for watching my exercises, have a lovely easter! ");
+
+
+     }
 }
